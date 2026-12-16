@@ -170,11 +170,14 @@ a { color: inherit; }
 .book-label .field { font-size: 13px; color: var(--ink-2); }
 .book-label p { font-size: 14px; line-height: 1.45; margin: 8px 0 0; }
 /* Thông tin nghề: chỉ hiện khi rê chuột hoặc chọn bằng bàn phím */
-.book-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .25s ease, opacity .2s ease; }
-.book-more > div { overflow: hidden; }
 .book-more .field { display: block; padding-top: 4px; }
-.book:hover .book-more, .book:focus-visible .book-more { grid-template-rows: 1fr; opacity: 1; }
-@media (hover: none) { .book-more { grid-template-rows: 1fr; opacity: 1; } }
+.done-note { display: none; font-family: var(--hand); color: var(--red); font-size: 17px; line-height: 1.2; }
+/* Chỉ hiện tên nghề; rê chuột (hoặc chọn bằng phím Tab) mới hiện thông tin */
+.book-more { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s ease, opacity .2s ease; }
+.book:focus-visible .book-more { max-height: 14em; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .book:hover .book-more { max-height: 14em; opacity: 1; }
+}
 .stamp {
   position: absolute; top: 18px; right: 14px; transform: rotate(8deg);
   font-family: var(--hand); font-size: 18px; line-height: 1.1; color: var(--red);
@@ -463,4 +466,68 @@ a { color: inherit; }
 /* Màn hình rất thấp (điện thoại nhỏ): thu gọn cảnh */
 @media (max-width: 760px) and (max-height: 620px) and (orientation: portrait) {
   .in-game .stage { height: 26dvh; min-height: 130px; }
+}
+
+/* =========================================================================
+   TRANG CHỦ TRÊN ĐIỆN THOẠI
+   ========================================================================= */
+@media (max-width: 760px) {
+  .home { padding: calc(14px + env(safe-area-inset-top)) 0 calc(36px + env(safe-area-inset-bottom)); }
+  .home.wrap { width: calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+
+  .cover { padding: 22px 18px 20px 34px; border-radius: 4px 14px 14px 4px; }
+  .cover::before { width: 14px; }
+  .cover-grid { gap: 18px; }
+  .brand h1 { font-size: clamp(42px, 13vw, 56px); line-height: 1; }
+  .brand .slogan { font-size: 22px; margin: 6px 0 0; }
+
+  .label { transform: none; border-radius: 16px; padding: 14px 16px 16px; border-width: 0; box-shadow: 0 0 0 2px #1f4a8a inset, 0 8px 20px -10px rgba(0,0,0,.5); }
+  .label h2 { margin-bottom: 4px; font-size: 14px; }
+  .label .row { flex-direction: column; align-items: stretch; gap: 4px; margin: 10px 0 0; }
+  .label .row > span { font-size: 14px; }
+  .label input[type=text] { width: 100%; font-size: 26px; padding: 2px 4px; }
+  .pron { gap: 10px; }
+  .pron label { flex: 1; text-align: center; font-size: 24px; padding: 4px 0; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+
+  .resume { margin-top: 14px; padding: 12px 14px; }
+  .resume .btn { width: 100%; justify-content: center; }
+
+  .section-title { font-size: 20px; margin: 26px 0 12px; }
+  .shelf { grid-template-columns: 1fr; gap: 12px; }
+  .book:hover, .book:focus-visible { transform: none; }
+  .book:active { transform: scale(.98); }
+  .book-cover { min-height: 0; flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 28px; border-radius: 4px 12px 12px 4px; }
+  .book-cover::before { width: 14px; }
+  .book-icon { flex: none; width: 44px; height: 36px; }
+  .book-label { flex: 1; min-width: 0; margin: 0; padding: 10px 34px 10px 12px; border-radius: 10px; position: relative; }
+  .book-label::after { /* mũi tên báo có thể chạm */
+    content: ''; position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
+    border-right: 2.5px solid var(--ink-2); border-top: 2.5px solid var(--ink-2); transform: rotate(45deg);
+  }
+  .book-label strong { font-size: 17px; }
+  .book-label .field { font-size: 12px; line-height: 1.35; }
+  .book-label p { font-size: 14px; line-height: 1.4; margin-top: 4px; }
+  .stamp { display: none; }
+  .done-note { display: block; margin-top: 2px; }
+
+  .home-links { margin-top: 20px; }
+  .home-links .btn { width: 100%; justify-content: center; }
+}
+
+/* Điện thoại xoay ngang */
+@media (max-height: 520px) and (orientation: landscape) {
+  .home { padding: calc(14px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom)); }
+  .home.wrap { width: calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .cover { padding: 20px 22px 20px 40px; }
+  .cover-grid { grid-template-columns: 1fr 1.2fr; gap: 22px; }
+  .brand h1 { font-size: 48px; line-height: 1; }
+  .brand .slogan { font-size: 22px; margin: 8px 0 0; }
+  .label { transform: none; padding: 14px 18px; }
+  .label .row { flex-wrap: wrap; }
+  .section-title { margin: 24px 0 12px; font-size: 20px; }
+  .shelf { gap: 12px; }
+  .book-cover { min-height: 0; padding: 14px 12px 12px 30px; }
+  .book-icon { width: 40px; height: 32px; margin-bottom: 10px; }
+  .book-label strong { font-size: 16px; }
+  .book-label p { font-size: 13px; }
 }

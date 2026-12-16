@@ -93,6 +93,7 @@
           '<span class="book-icon">' + ART.coverIcon(c.id) + '</span>' +
           (done ? '<span class="stamp">Đã thử<br>' + esc(done) + '</span>' : '') +
           '<div class="book-label"><strong>' + esc(c.name) + '</strong>' +
+            (done ? '<span class="done-note">Đã thử: ' + esc(done) + '</span>' : '') +
             '<div class="book-more"><div><span class="field">' + esc(c.field) + ' — ' + c.chapters.length + ' chương, ' + countScenes(c) + ' tình huống</span>' +
             '<p>' + esc(c.blurb) + '</p></div></div></div>' +
         '</div></button>';
