@@ -1,6 +1,6 @@
 # Góc Nghề — bản demo web
 
-> Chơi ảo – Định hướng thật.
+> Chơi ảo – Định hướng thật!
 
 Trò chơi mô phỏng tình huống nghề nghiệp dạng truyện tương tác (visual novel 2D) dành cho học sinh THPT. Đây là bản demo chạy trên trình duyệt, gồm 3 nghề:
 
