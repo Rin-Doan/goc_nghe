@@ -70,6 +70,7 @@
     var c = career().cast[w]; return c ? c.name : w;
   }
   function setTheme(c) {
+    document.body.classList.remove('in-game');
     document.documentElement.style.setProperty('--accent', c ? c.color : '#f2c14e');
     document.documentElement.style.setProperty('--accent-ink', c ? c.ink : '#3a2a00');
   }
@@ -172,6 +173,7 @@
      ======================================================================= */
   function renderGame() {
     var c = career(); setTheme(c);
+    document.body.classList.add('in-game');
     app.innerHTML =
       '<div class="game wrap">' +
         '<header class="topbar">' +
@@ -241,8 +243,9 @@
     dlg.innerHTML =
       (name ? '<div class="nametag' + (line.w === 'me' ? ' me' : '') + '">' + esc(name) + '</div>' : '') +
       '<p class="line-text ' + cls + '" id="lineText"></p>' +
-      '<div class="next-row"><span class="next-hint">Bấm vào khung thoại hoặc phím cách để đi tiếp</span>' +
+      '<div class="next-row"><span class="next-hint"><span class="hint-mouse">Bấm vào khung thoại hoặc phím cách để đi tiếp</span><span class="hint-touch">Chạm vào khung thoại để đi tiếp</span></span>' +
       '<button class="btn" id="nextBtn">' + label + '</button></div>';
+    dlg.scrollTop = 0;
     typeText(document.getElementById('lineText'), T(line.t));
     document.getElementById('nextBtn').addEventListener('click', function (e) { e.stopPropagation(); advance(); });
     dlg.onclick = function (e) { if (e.target.closest('button')) return; advance(); };
@@ -279,6 +282,7 @@
       sc.choices.map(function (ch, i) {
         return '<li><button class="choice" data-i="' + i + '" data-key="' + (i + 1) + '">' + esc(T(ch.t)) + '</button></li>';
       }).join('') + '</ol>';
+    dlg.scrollTop = 0;
     dlg.querySelectorAll('.choice').forEach(function (b) {
       b.addEventListener('click', function () { choose(+b.getAttribute('data-i')); });
     });
@@ -313,6 +317,7 @@
         '<div class="actions"><button class="btn ghost" id="rewindBtn">Chọn lại tình huống này</button>' +
         '<button class="btn" id="contBtn">' + (lastScene ? 'Xem phiếu nhận xét' : 'Tình huống tiếp theo') + '</button></div>' +
       '</div>';
+    dlg.scrollTop = 0;
     document.getElementById('rewindBtn').addEventListener('click', rewind);
     document.getElementById('contBtn').addEventListener('click', nextScene);
     document.getElementById('contBtn').focus({ preventScroll: true });

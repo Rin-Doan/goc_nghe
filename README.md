@@ -22,7 +22,10 @@ Mỗi nghề có 5 tình huống, mỗi tình huống có 4 lựa chọn với k
 - **Ba kết thúc cho mỗi nghề**: tuỳ tổng điểm năng lực.
 - **Tra cứu tuyển sinh tham khảo**: ngành, mã ngành, tổ hợp hay gặp, trường đào tạo, lưu ý (cập nhật theo quy chế tuyển sinh 2026).
 - **Sổ tay**: xem lại lời dặn quan trọng, các lựa chọn đã đưa ra và năng lực hiện tại.
-- **Tự lưu tiến độ** trên trình duyệt; chạy được trên máy tính và điện thoại.
+- **Tự lưu tiến độ** trên trình duyệt.
+- **Chơi được trên điện thoại**: màn chơi gói gọn trong một màn hình (cảnh ở trên, khung thoại ở dưới), dùng được cả khi xoay ngang. Có thể **thêm vào màn hình chính** để chơi toàn màn hình như một ứng dụng:
+  - iPhone (Safari): bấm nút Chia sẻ → *Thêm vào MH chính*.
+  - Android (Chrome): bấm menu ⋮ → *Thêm vào màn hình chính* hoặc *Cài đặt ứng dụng*.
 
 Tình huống mở đầu của nghề Giáo viên lấy nguyên từ kịch bản `game play.docx`.
 
@@ -34,7 +37,7 @@ Mở file `index.html` bằng trình duyệt (Chrome, Edge, Safari…). Không c
 
 1. Tạo tài khoản và đăng nhập [github.com](https://github.com).
 2. Bấm **New repository**, đặt tên (ví dụ `goc-nghe`), chọn **Public**, bấm **Create repository**.
-3. Trong trang repository vừa tạo, bấm **uploading an existing file**, rồi kéo **toàn bộ nội dung** của thư mục này vào (gồm `index.html`, `favicon.svg`, `.nojekyll`, `README.md` và thư mục `assets`). Bấm **Commit changes**.
+3. Trong trang repository vừa tạo, bấm **uploading an existing file**, rồi kéo **toàn bộ nội dung** của thư mục này vào (gồm `index.html`, `manifest.webmanifest`, `favicon.svg`, `.nojekyll`, `README.md` và thư mục `assets`). Bấm **Commit changes**.
    - Nếu `.nojekyll` bị ẩn trên máy Mac, nhấn `Cmd + Shift + .` trong Finder để hiện file ẩn. Thiếu file này trò chơi vẫn chạy được.
 4. Vào **Settings → Pages**. Ở mục **Build and deployment**, chọn **Source: Deploy from a branch**, **Branch: main**, thư mục **/ (root)**, bấm **Save**.
 5. Chờ 1–2 phút, trang sẽ có địa chỉ dạng `https://<tên-tài-khoản>.github.io/goc-nghe/`.
@@ -66,7 +69,9 @@ Nhân vật và bối cảnh hiện được vẽ bằng code trong `assets/js/a
 
 ```
 index.html            Trang chính
+manifest.webmanifest  Thông tin để cài lên màn hình chính điện thoại
 favicon.svg           Biểu tượng tab
+assets/icons/         Biểu tượng ứng dụng trên điện thoại
 .nojekyll             Báo GitHub Pages phục vụ file nguyên trạng
 assets/style.css      Giao diện
 assets/js/data.js     Cốt truyện, chỉ số, tuyển sinh  ← sửa nội dung ở đây

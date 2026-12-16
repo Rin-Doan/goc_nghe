@@ -1,0 +1,17 @@
+{
+  "name": "Góc Nghề — Chơi ảo, định hướng thật",
+  "short_name": "Góc Nghề",
+  "description": "Trò chơi mô phỏng tình huống nghề nghiệp cho học sinh THPT.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#22403a",
+  "theme_color": "#22403a",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
